@@ -137,6 +137,6 @@ exit $RESULT
 
 - If your tests rely on secrets or tokens that should not be stored in GitHub (in the framework's code)
 
--------and they are already in Vault: contact COBRA to get the names of the secrets and their corresponding plan names
+-------and they are already in Vault: contact akkeris admins to get the names of the secrets and their corresponding plan names
 
--------or if they are not already in Vault: collect those secrets, contact COBRA and ask them to add those to Vault.  Be sure to share them via a medium that is not public, like direct Slack or an old fashioned paper note.  You'll need the resulting secret names and their corresponding plan names.
+-------or if they are not already in Vault: collect those secrets, contact vault admins and ask them to add those to Vault.  Be sure to share them via a medium that is not public, like direct Slack or an old fashioned paper note.  You'll need the resulting secret names and their corresponding plan names.
