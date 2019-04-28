@@ -7,10 +7,9 @@ PREP:
 
 - It&#39;s helpful to have the app details on hand before you begin
 `$ aka apps:info –a fooapp-space-qa`
-- If code will be promoted from once app/space to another, a pipeline needs to be set up.  Look for the name of the pipeline in the output for the above command.  If there isn&#39;t one there and you need one, see [pipelines](https://docs.octanner.io/Overview/07.-Pipelines/) and [pipelines cheatsheet](https://docs.octanner.io/Overview/22.-Cheat-Sheet/#creating-a-pipeline).
+- If code will be promoted from once app/space to another, a pipeline needs to be set up.  Look for the name of the pipeline in the output for the above command.  
 
 - Akkeris must be installed on your machine.
-How to: [https://docs.octanner.io/Overview/01.-Installing-and-Getting-Started/](https://docs.octanner.io/Overview/01.-Installing-and-Getting-Started/)
 
 - If you have Akkeris installed already, update it
 `$ aka update`
@@ -29,7 +28,7 @@ Job Name = <appName>  (e.g. metis-space-qa)
 
 Job Space = taas
 
-Image = quay.octanner.io/developer/<docker_repo_name>:latest  (e.g. quay.octanner.io/developer/metis:latest)
+Image = <registry>/<docker_repo_name>:latest  (e.g. quay.octanner.io/developer/metis:latest)
 
 Pipeline Name = <pipelineName>  (e.g. fooapp-pipe) OR manual  (if you do not want code automatically promoting to next env upon successful test run.)
 
