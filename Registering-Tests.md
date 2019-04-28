@@ -1,7 +1,3 @@
-With set-up done, we&#39;re ready to register tests.  Tests are registered
-
-- per Akkeris app
-`fooapp-space-qa` and `fooapp-space-stg` are two different apps
 
 PREP:
 
