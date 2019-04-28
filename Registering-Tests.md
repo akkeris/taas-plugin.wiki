@@ -1,6 +1,6 @@
 With set-up done, we&#39;re ready to register tests.  Tests are registered
 
-- per Alamo app
+- per Akkeris app
 `fooapp-space-qa` and `fooapp-space-stg` are two different apps
 
 PREP:
@@ -9,16 +9,16 @@ PREP:
 `$ aka apps:info –a fooapp-space-qa`
 - If code will be promoted from once app/space to another, a pipeline needs to be set up.  Look for the name of the pipeline in the output for the above command.  If there isn&#39;t one there and you need one, see [pipelines](https://docs.octanner.io/Overview/07.-Pipelines/) and [pipelines cheatsheet](https://docs.octanner.io/Overview/22.-Cheat-Sheet/#creating-a-pipeline).
 
-- Alamo must be installed on your machine.
+- Akkeris must be installed on your machine.
 How to: [https://docs.octanner.io/Overview/01.-Installing-and-Getting-Started/](https://docs.octanner.io/Overview/01.-Installing-and-Getting-Started/)
 
-- If you have Alamo installed already, update it
+- If you have Akkeris installed already, update it
 `$ aka update`
 
-- Install Alamo taas plugin on our machine
+- Install Akkeris taas plugin on our machine
 `$ aka plugins:install taas`
 
-- Use Alamo taas plugin to register tests
+- Use Akkeris taas plugin to register tests
 `$ aka taas:tests:register`
 
        - Fill in the requested fields:
@@ -47,7 +47,7 @@ Environment variables = <enter/return> It's easier to skip this step and do it a
 ```
 
 !!! note
-    Alamo pipelines do not have a concept of a “qa” space.
+    Akkeris pipelines do not have a concept of a “qa” space.
 
  
     Spaces are either ‘development’, ‘staging’, or ‘production’.   In a typical pipeline, apps in ‘development’ space promote to ‘staging’ and apps in a ‘staging’ space promote to ‘production’, but other configurations are possible.
@@ -86,7 +86,7 @@ Environment variables = <enter/return> It's easier to skip this step and do it a
 
 - check logs... check logs ... check logs
   - Check Slack channel for status
-    -  &#39;Logs&#39; link for raw log data straight from Alamo
+    -  &#39;Logs&#39; link for raw log data straight from Akkeris
     - &#39;Kibana&#39; link for pretty and searchable log data
       - JSON tab for prettier view of test specifics
       - Landing tab for better view of meta info
@@ -97,7 +97,7 @@ Environment variables = <enter/return> It's easier to skip this step and do it a
 
 REGISTER TESTS FROM MULTIPLE SUITES TO ONE APP:
 
-    - You can register tests from more than one test suite to an Alamo app. 
+    - You can register tests from more than one test suite to an Akkeris app. 
  
       - If you're using `auto-promote` from one space to another, you'll have to choose which test registration triggers that promote.  Only one test run can result in `auto-promote`.  The remaining must be set to `manual`.
 
