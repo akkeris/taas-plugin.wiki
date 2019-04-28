@@ -35,7 +35,7 @@ Promotes can be from one app to another app in the same space, one app to a spec
 - Dockerfile:
 
 ```
-FROM quay.octanner.io/base/oct-ruby:2.4.1
+FROM oct-ruby:2.4.1
 
 RUN bundle config --global frozen 1
 
@@ -77,7 +77,7 @@ exit $RESULT
 - Following are examples of the Metis Dockerfile and start.sh file for UI testing.
 - Dockerfile
 ```
-FROM quay.octanner.io/developer/rubychrome-onbuild:latest
+FROM <customregitry>/rubychrome-onbuild:latest
 CMD ./startui.sh
 ```
 
@@ -127,7 +127,7 @@ exit $RESULT
 
 ### Setup Akkeris app for metis in the taas space
 
-- The result will be that Akkeris builds the Metis repo when the registered branch changes  Thus, when new tests are merged into Metis, they&#39;ll be ready for use within 90 seconds - several minutes. Use the Application Info to get the docker image URL. For use in test registration use the full name, but use the "latest" tag instead of the version tag (eg. "1.14")
+- The result will be that Akkeris builds the Metis repo when the registered branch changes  Thus, when new tests are merged into Metis. Use the Application Info to get the docker image URL. For use in test registration use the full name, but use the "latest" tag instead of the version tag (eg. "1.14")
 
 ### Set Up a Slack Channel for Your Test Results
 
