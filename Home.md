@@ -1,5 +1,3 @@
-Welcome to the taas-plugin wiki!
-
 For help registering a test, see [Registering Tests](Registering-Tests.md)
 
 For a walkthrough of how to test Akkeris apps with Taas, see [Simple Walkthrough](Simple-Walkthrough.md)
