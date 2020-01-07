@@ -1,101 +1,83 @@
+## Preparation
 
-PREP:
+- The Akkeris CLI must be installed on your machine
+  - Install [Node.js](https://nodejs.org/en/) and [npm](www.npmjs.com/get-npm)
+  - `$ npm install -g akkeris`
+- If you already have the Akkeris CLI, update it:
+  - `$ aka update`
+- Have the app's details on hand before you begin
+  - `$ aka apps:info -a myapp-dev`
+- Install the Akkeris TaaS plugin
+  - `$ aka plugins:install taas`
 
-- It&#39;s helpful to have the app details on hand before you begin
-`$ aka apps:info –a fooapp-space-qa`
-- If code will be promoted from once app/space to another, a pipeline needs to be set up.  Look for the name of the pipeline in the output for the above command.  
+## Registering a New Test
 
-- Akkeris must be installed on your machine.
+During test registration, you will be prompted for a few details:
 
-- If you have Akkeris installed already, update it
-`$ aka update`
+- ? Select an App:
+  - Akkeris app that will be targeted by the test
+- ? Test Name:
+  - Name of the new test
+- ? Test Space:
+  - Space to run the test in (normally `taas`)
+- ? Is test suite an Akkeris app? (Y/N)
+  - IF YES, test will run the image associated with an Akkeris app.
+    - ? Select the test suite app:
+  - IF NO, test will run a user-specified image
+    - ? Provide image location:
+- ? Override command in docker image  (Y/N)
+  - IF YES, test will use a custom Docker command
+    - ? Command:
+  - IF NO, test will use the default command in the image
+- ? Automatically promote? (Y/N)
+  - IF YES, test will promote target app in an Akkeris pipeline if the test succeeds
+    - ? Pipeline Name:
+    - ? Transition From:
+    - ? Transition To:
+  - IF NO, no promotion will be made (select this if you are unsure)
+- ? Timeout:
+  - How long the test will run before timing out
+- ? Start Delay:
+  - How long the test will wait before running after being triggered
+- ? Slack Channel:
+  - Which Slack channel should the results of the test be posted to?
+- ? Environment Variables:
+  - Specify any environment variables that the test should have
 
-- Install Akkeris taas plugin on our machine
-`$ aka plugins:install taas`
-
-- Use Akkeris taas plugin to register tests
+Once you have decided on the details of your new test, go ahead and run the test registration command. The CLI will prompt you for the required information.
 `$ aka taas:tests:register`
 
-       - Fill in the requested fields:
-```
-App Name = <app_name>  (e.g. metis-space-qa)
+## Verifying Test Information
 
-Job Name = <appName>  (e.g. metis-space-qa)
-
-Job Space = taas
-
-Image = <registry>/<docker_repo_name>:latest  (e.g. quay.octanner.io/developer/metis:latest)
-
-Pipeline Name = <pipelineName>  (e.g. fooapp-pipe) OR manual  (if you do not want code automatically promoting to next env upon successful test run.)
-
-Transition from = <stage_promoting_from:appName_promoting_from>  (e.g. development:metis-space-qa) OR manual if code-promote is manual)
-
-Transition to = <stage_promoting_to:appName_promoting_to>   (e.g. staging:metis-space-stg) OR  manual  (if code-promote is manual)
-
-Timeout = <how long before tests timeout in seconds>   (e.g.  180)
-
-Start delay = <how many seconds before running tests> (e.g.  120)  (gauge based on how long app takes to load)
-
-Slack Channel (no leading #) = the slack channel to which the test run results will be posted.
-
-Environment variables = <enter/return> It's easier to skip this step and do it as a separate command.
-```
-
-!!! note
-    Akkeris pipelines do not have a concept of a “qa” space.
-
- 
-    Spaces are either ‘development’, ‘staging’, or ‘production’.   In a typical pipeline, apps in ‘development’ space promote to ‘staging’ and apps in a ‘staging’ space promote to ‘production’, but other configurations are possible.
-
-
-- Verify your test was registered
+Once your test is created, you can verify that your test was registered and all of the details are correct:
 `$ aka taas:tests`
-    - Look for the test you just set up
-- Set your environment variables
-`$ aka taas:config:set <name_of_test or test_id> KEY=value`
+`$ aka taas:tests:info testname`
 
-      - eg. `$ aka taas:config:set metis-space-tests-taas APP_ENV=development`
-      - eg. `$ aka taas:config:set metis-space-tests-taas APP_PATH=metis-api`
+If you need to add additional variables:
+`$ aka taas:config:set testname KEY=value`
 
-    - The above config points the tests at the &#39;development&#39; space (typically the app&#39;s first env, frequently referred to as &#39;qa&#39; or &#39;dev&#39;).  It will also run tests located in the &#39;spec/features/metis-api&#39; directory.
+If you need to add secrets to the test:
+`$ aka taas:secret:create testname -p planname`
 
-- Add your secrets
-`aka taas:secret:create <name_of_test or test_id> -p <plan_name:qa>`
+For more information on any of these commands, you can use the `--help` option:
+`$ aka taas:config:set --help`
 
-      - eg. `$ aka taas:secret:create metis-space-taas metis-tokens:qa`
-      - eg. `$ aka taas:secret:create metis-space-taas mailinator-tokens:qa`
+You can also see a list of all possible taas commands:
+`$ aka help taas`
 
-- Review your test registration details for accuracy
- `$ aka taas:tests:info`
-  - If you need to redo something, here are some helpful commands:
-  - `$ aka taas:tests:update -h`
-  - `$ aka taas:config:unset -h`
-  - `$ aka` (Scroll to bottom of list to see all taas commands. Type –h next to any to see options/for help.)
+## Triggering a Test
 
-- Repeat test registration steps for each additional environment/space/app.
+To start running a test:
+`$ aka taas:tests:trigger testname`
 
-- Trigger tests to run in the first environment
+To view logs for a test:
+`$ aka taas:logs testname`
 
-`$ aka taas:tests:trigger <name_of_test or test_id>`
-      `(e.g. $ aka taas:tests:trigger metis-space-qa-tests-taas)`
+Once the test is completed, your designated Slack channel will have received the results of the test. A few helpful links are included in these results:
+- Logs: link to raw log data from Akkeris
+- Kibana: link to pretty and searchable log data
+- Rerun: link that will re run the test
+- Commit: link to the last commit on Github prior to merge
+- Artifacts: any files that were uploaded to the TaaS S3 bucket during the test
 
-- check logs... check logs ... check logs
-  - Check Slack channel for status
-    -  &#39;Logs&#39; link for raw log data straight from Akkeris
-    - &#39;Kibana&#39; link for pretty and searchable log data
-      - JSON tab for prettier view of test specifics
-      - Landing tab for better view of meta info
-    - &#39;Rerun&#39; link to rerun tests
-    - &#39;Commit&#39; link to last commit on github prior to merge
-
-      - If auto-promote is enabled for the env for which you reran tests, code will auto-promote to next env if tests pass and the tests will run for that next env if it has tests registered for it.  Results will be output to the slack channel.
-
-REGISTER TESTS FROM MULTIPLE SUITES TO ONE APP:
-
-    - You can register tests from more than one test suite to an Akkeris app. 
- 
-      - If you're using `auto-promote` from one space to another, you'll have to choose which test registration triggers that promote.  Only one test run can result in `auto-promote`.  The remaining must be set to `manual`.
-
-ROCK ON!
-
-
+If you enabled pipeline auto-promotion, the app will be promoted according to the test settings (provided external status checks have passed). If a test is configured to run on that environment, it will automatically be triggered (see [Taas-App-Promotion](Taas-App-Promotion))
